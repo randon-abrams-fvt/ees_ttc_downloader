@@ -33,5 +33,12 @@ or execute it. Binary/CODESYS images, target-specific memory maps,
 descriptors, and signatures are not yet handled. The CRC-32 and CRC-64
 primitives are static reconstructions and have not been verified on a device.
 
+`ttc_downloader.udp_protocol` provides an offline codec for selected UDP
+memory read/write, flash erase/write, and memory CRC packets. It does not open
+sockets or perform transfers. The decoder checks packet shape, command, node,
+and applicable echoed fields, but cannot establish the sender's identity or
+distinguish stale replies. The formats are based on static analysis and have
+not been checked against a device or capture.
+
 The separate reverse-engineering repository contains the protocol evidence;
 its conclusions are static and not a verified flashing specification.
